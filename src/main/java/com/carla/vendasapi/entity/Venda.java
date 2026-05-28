@@ -11,7 +11,7 @@ import jakarta.persistence.Id;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 import java.math.BigDecimal;
-import java.time.LocalDateTime;
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 import lombok.AllArgsConstructor;
@@ -37,7 +37,7 @@ public class Venda {
     private String cliente;
 
     @Column(nullable = false)
-    private LocalDateTime dataVenda;
+    private LocalDate dataVenda;
 
     @Column(nullable = false, precision = 12, scale = 2)
     private BigDecimal valorTotal;

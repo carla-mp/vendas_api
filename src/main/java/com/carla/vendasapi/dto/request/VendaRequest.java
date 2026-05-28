@@ -8,7 +8,7 @@ import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
 import java.math.BigDecimal;
-import java.time.LocalDateTime;
+import java.time.LocalDate;
 import java.util.List;
 
 public record VendaRequest(
@@ -16,7 +16,7 @@ public record VendaRequest(
         String cliente,
 
         @NotNull(message = "A data da venda e obrigatoria")
-        LocalDateTime dataVenda,
+        LocalDate dataVenda,
 
         @NotNull(message = "O valor total e obrigatorio")
         @Positive(message = "O valor total deve ser maior que zero")
