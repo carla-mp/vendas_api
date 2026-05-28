@@ -6,6 +6,8 @@ import jakarta.validation.constraints.Positive;
 import java.math.BigDecimal;
 
 public record VendaItemRequest(
+        Long id,
+
         @NotNull(message = "O produto e obrigatorio")
         Long produtoId,
 
