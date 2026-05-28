@@ -20,15 +20,17 @@ public class VendaService {
     private final VendaMapper vendaMapper;
 
     @Transactional
-    public VendaResponse salvarOuAtualizar(VendaRequest request) {
-        Venda venda = request.id() == null
+    public ResultadoVenda salvarOuAtualizar(VendaRequest request) {
+        boolean criada = request.id() == null;
+        Venda venda = criada
                 ? new Venda()
                 : buscarVenda(request.id());
 
         atualizarDados(venda, request);
 
         Venda vendaSalva = vendaRepository.save(venda);
-        return vendaMapper.toResponse(vendaSalva);
+        VendaResponse response = vendaMapper.toResponse(vendaSalva);
+        return new ResultadoVenda(response, criada);
     }
 
     private Venda buscarVenda(Long id) {
