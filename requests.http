@@ -1,0 +1,125 @@
+@baseUrl = http://localhost:8080
+@basicAuth = Basic YWRtaW46YWRtaW4xMjM=
+
+### 1. Criar venda
+POST {{baseUrl}}/api/vendas
+Authorization: {{basicAuth}}
+Content-Type: application/json
+
+{
+  "cliente": "Maria Silva",
+  "dataVenda": "2026-05-28",
+  "valorTotal": 150.00,
+  "status": "ABERTA",
+  "formaPagamento": "PIX",
+  "observacao": "Venda criada pelo HTTP Client",
+  "itens": [
+    {
+      "produtoId": 1,
+      "descricaoProduto": "Produto A",
+      "quantidade": 2,
+      "valorUnitario": 50.00,
+      "valorTotal": 100.00
+    },
+    {
+      "produtoId": 2,
+      "descricaoProduto": "Produto B",
+      "quantidade": 1,
+      "valorUnitario": 50.00,
+      "valorTotal": 50.00
+    }
+  ]
+}
+
+### 2. Atualizar venda
+### IMPORTANTE:
+### Execute primeiro a criacao da venda.
+### Ajuste os IDs retornados pela API antes de executar este teste.
+POST {{baseUrl}}/api/vendas
+Authorization: {{basicAuth}}
+Content-Type: application/json
+
+{
+  "id": 1,
+  "cliente": "Maria Silva Atualizada",
+  "dataVenda": "2026-05-28",
+  "valorTotal": 200.00,
+  "status": "FINALIZADA",
+  "formaPagamento": "CARTAO_CREDITO",
+  "observacao": "Venda atualizada pelo HTTP Client",
+  "itens": [
+    {
+      "id": 1,
+      "produtoId": 1,
+      "descricaoProduto": "Produto A Atualizado",
+      "quantidade": 2,
+      "valorUnitario": 75.00,
+      "valorTotal": 150.00
+    },
+    {
+      "produtoId": 3,
+      "descricaoProduto": "Produto C",
+      "quantidade": 1,
+      "valorUnitario": 50.00,
+      "valorTotal": 50.00
+    }
+  ]
+}
+
+### 3. Teste sem autenticacao
+POST {{baseUrl}}/api/vendas
+Content-Type: application/json
+
+{
+  "cliente": "Venda Sem Autenticacao",
+  "dataVenda": "2026-05-28",
+  "valorTotal": 100.00,
+  "status": "ABERTA",
+  "formaPagamento": "DINHEIRO",
+  "itens": [
+    {
+      "produtoId": 1,
+      "descricaoProduto": "Produto A",
+      "quantidade": 1,
+      "valorUnitario": 100.00,
+      "valorTotal": 100.00
+    }
+  ]
+}
+
+### 4. Teste com erro de validacao
+POST {{baseUrl}}/api/vendas
+Authorization: {{basicAuth}}
+Content-Type: application/json
+
+{
+  "cliente": "",
+  "dataVenda": null,
+  "valorTotal": 0,
+  "status": null,
+  "formaPagamento": null,
+  "itens": []
+}
+
+### 5. Teste de venda inexistente
+POST {{baseUrl}}/api/vendas
+Authorization: {{basicAuth}}
+Content-Type: application/json
+
+{
+  "id": 999999,
+  "cliente": "Venda Inexistente",
+  "dataVenda": "2026-05-28",
+  "valorTotal": 100.00,
+  "status": "ABERTA",
+  "formaPagamento": "PIX",
+  "itens": [
+    {
+      "produtoId": 1,
+      "descricaoProduto": "Produto A",
+      "quantidade": 1,
+      "valorUnitario": 100.00,
+      "valorTotal": 100.00
+    }
+  ]
+}
