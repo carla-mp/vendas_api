@@ -23,7 +23,7 @@ import lombok.Setter;
 @AllArgsConstructor
 @Entity
 @Table(name = "venda_itens")
-public class VendaItem {
+public class VendaItem extends Auditavel {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

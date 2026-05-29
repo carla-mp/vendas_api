@@ -147,6 +147,27 @@ app.security.password=admin123
 
 O endpoint `POST /api/vendas` exige autenticacao.
 
+## Auditoria
+
+Como entrega extra, as tabelas de vendas e itens registram dados de auditoria para criacao e atualizacao dos registros.
+
+Campos persistidos em `vendas` e `venda_itens`:
+
+- `criado_em`
+- `atualizado_em`
+- `criado_por`
+- `atualizado_por`
+
+As datas sao preenchidas automaticamente com `@CreationTimestamp` e `@UpdateTimestamp`. Os campos de usuario sao preenchidos a partir do usuario autenticado atual obtido pelo `SecurityContextHolder`.
+
+Quando a operacao e executada pelo endpoint protegido, o usuario registrado sera o usuario autenticado via Basic Authentication. Com as credenciais de teste, o valor esperado e:
+
+```text
+admin
+```
+
+Esses campos nao sao expostos nas responses da API para manter o contrato atual do endpoint simples e focado nos dados da venda.
+
 ## Endpoint Disponivel
 
 ### POST /api/vendas
@@ -278,11 +299,11 @@ Para testar:
 - Tratamento global de excecoes: erros de validacao e venda inexistente sao tratados em um ponto central com respostas JSON padronizadas.
 - Relacionamento `Venda` e `VendaItem`: uma venda possui varios itens, com `cascade = CascadeType.ALL` e `orphanRemoval = true` para manter os itens consistentes durante criacao e atualizacao.
 - Basic Authentication: o endpoint `POST /api/vendas` e protegido pelo Spring Security e exige o header `Authorization` com credenciais HTTP Basic validas. O usuario de teste e criado em memoria a partir das propriedades `app.security.username` e `app.security.password`, e a senha e codificada com `PasswordEncoder` antes de ser registrada no `UserDetailsService`.
+- Auditoria: os campos de data/hora usam recursos do Hibernate, enquanto os campos de usuario sao preenchidos em callbacks JPA a partir do contexto de seguranca atual. A solucao fica centralizada em uma classe base para evitar duplicacao entre `Venda` e `VendaItem`.
 - Arquitetura em camadas: a separacao entre controller, service, repository, entity, dto, mapper, exception e security mantem o projeto organizado e simples.
 
 ## Melhorias Futuras
 
-- Auditoria de criacao e atualizacao de registros.
 - Testes automatizados unitarios e de integracao.
 - Documentacao OpenAPI/Swagger.
 - Autenticacao JWT para cenarios reais de producao.
