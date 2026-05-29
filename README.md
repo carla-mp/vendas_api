@@ -34,28 +34,28 @@ O projeto segue uma organizacao em camadas para separar responsabilidades e mant
 
 ```text
 vendas-api/
-├── src/
-│   ├── main/
-│   │   ├── java/com/carla/vendasapi/
-│   │   │   ├── controller/
-│   │   │   ├── dto/
-│   │   │   │   ├── request/
-│   │   │   │   └── response/
-│   │   │   ├── entity/
-│   │   │   ├── exception/
-│   │   │   ├── mapper/
-│   │   │   ├── repository/
-│   │   │   ├── security/
-│   │   │   ├── service/
-│   │   │   └── VendasApiApplication.java
-│   │   └── resources/
-│   │       └── application.properties
-│   └── test/
-│       └── java/com/carla/vendasapi/
-├── requests.http
-├── pom.xml
-├── mvnw
-└── mvnw.cmd
+|-- src/
+|   |-- main/
+|   |   |-- java/com/carla/vendasapi/
+|   |   |   |-- controller/
+|   |   |   |-- dto/
+|   |   |   |   |-- request/
+|   |   |   |   |-- response/
+|   |   |   |-- entity/
+|   |   |   |-- exception/
+|   |   |   |-- mapper/
+|   |   |   |-- repository/
+|   |   |   |-- security/
+|   |   |   |-- service/
+|   |   |   |-- VendasApiApplication.java
+|   |   |-- resources/
+|   |   |   |-- application.properties
+|   |-- test/
+|   |   |-- java/com/carla/vendasapi/
+|-- requests.http
+|-- pom.xml
+|-- mvnw
+|-- mvnw.cmd
 ```
 
 ## Como Executar o Projeto
