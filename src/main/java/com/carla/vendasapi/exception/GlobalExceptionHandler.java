@@ -44,6 +44,18 @@ public class GlobalExceptionHandler {
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(response);
     }
 
+    @ExceptionHandler(OtpException.class)
+    public ResponseEntity<ErroResponse> tratarErroOtp(OtpException exception) {
+        ErroResponse response = new ErroResponse(
+                HttpStatus.BAD_REQUEST.value(),
+                "Erro de OTP",
+                exception.getMessage(),
+                List.of()
+        );
+
+        return ResponseEntity.badRequest().body(response);
+    }
+
     private CampoErroResponse toCampoErroResponse(FieldError fieldError) {
         return new CampoErroResponse(fieldError.getField(), fieldError.getDefaultMessage());
     }

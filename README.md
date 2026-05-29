@@ -147,6 +147,57 @@ app.security.password=admin123
 
 O endpoint `POST /api/vendas` exige autenticacao.
 
+## Entrega Extra - Autenticacao em Dois Fatores (2FA)
+
+A API possui uma implementacao simples e simulada de autenticacao em dois fatores para demonstracao tecnica.
+
+Endpoints disponiveis:
+
+- `POST /api/auth/otp`
+- `POST /api/auth/validar-otp`
+
+### POST /api/auth/otp
+
+Gera um codigo OTP para o usuario autenticado.
+
+Exemplo de response:
+
+```json
+{
+  "codigo": "123456",
+  "expiraEm": "2026-05-28T22:30:00"
+}
+```
+
+### POST /api/auth/validar-otp
+
+Valida um codigo OTP gerado anteriormente.
+
+Exemplo de request:
+
+```json
+{
+  "codigo": "123456"
+}
+```
+
+Exemplo de response:
+
+```json
+{
+  "validado": true
+}
+```
+
+Caracteristicas:
+
+- Codigo OTP numerico de 6 digitos.
+- Expiracao de 5 minutos.
+- Uso unico.
+- Armazenamento temporario em memoria.
+- Associacao do codigo ao usuario autenticado atual.
+- Implementacao simulada, sem integracao com e-mail, SMS, banco de dados ou servicos externos.
+
 ## Auditoria
 
 Como entrega extra, as tabelas de vendas e itens registram dados de auditoria para criacao e atualizacao dos registros.
@@ -160,7 +211,7 @@ Campos persistidos em `vendas` e `venda_itens`:
 
 As datas sao preenchidas automaticamente com `@CreationTimestamp` e `@UpdateTimestamp`. Os campos de usuario sao preenchidos a partir do usuario autenticado atual obtido pelo `SecurityContextHolder`.
 
-Quando a operacao e executada pelo endpoint protegido, o usuario registrado sera o usuario autenticado via Basic Authentication. Com as credenciais de teste, o valor esperado e:
+Quando a operacao e executada por um usuario autenticado, o sistema registra automaticamente o usuario responsavel pela criacao ou alteracao do registro. Com as credenciais de teste, o valor esperado e:
 
 ```text
 admin
